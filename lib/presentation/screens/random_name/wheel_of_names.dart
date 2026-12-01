@@ -28,6 +28,7 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
   // This variable will store the index of the item that was targeted for the spin.
   // This is needed because onAnimationEnd doesn't directly return the index.
   int? targetSpinIndex;
+  bool _isSpinning = false;
 
   @override
   void dispose() {
@@ -63,6 +64,7 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
 
   // Function to spin the wheel
   void spinWheel() {
+    if (_isSpinning) return;
     if (names.isEmpty) {
       showMessage('Add some names to the wheel first!');
       return;
@@ -71,6 +73,7 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
     // Generate a random index to spin to
     final int randomIndex = Fortune.randomInt(0, names.length);
     targetSpinIndex = randomIndex; // Store the target index
+    setState(() => _isSpinning = true);
 
     // Add the target index to the stream to start the spin animation
     selected.add(randomIndex);
@@ -78,6 +81,8 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
 
   // Callback for when the wheel animation ends
   void onSpinAnimationEnd() {
+    if (!mounted) return;
+    setState(() => _isSpinning = false);
     if (targetSpinIndex != null && names.isNotEmpty) {
       final String selectedName = names[targetSpinIndex!];
 
@@ -173,9 +178,9 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
                   ),
                 ],
               ),
-      
+
               const SizedBox(height: 16),
-      
+
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.orangeAccent,
@@ -189,12 +194,12 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
                 onPressed: generateRandomName,
                 child: const Text("Generate Random Name"),
               ),
-      
+
               const SizedBox(height: 16),
-      
+
               // Spin Button
               ElevatedButton(
-                onPressed: (names.isEmpty || names.length == 1)
+                onPressed: (_isSpinning || names.isEmpty || names.length == 1)
                     ? null
                     : spinWheel, // Disable if no names
                 style: ElevatedButton.styleFrom(
@@ -245,23 +250,23 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
                         items: names.map((name) {
                           final Color sliceColor = Colors.primaries[
                               random.nextInt(Colors.primaries.length)];
-                          final Color textColor = _readableTextColor(sliceColor);
+                          final Color textColor =
+                              _readableTextColor(sliceColor);
                           final double bestContrast = max(
                             _contrastRatio(sliceColor, Colors.white),
                             _contrastRatio(sliceColor, Colors.black),
                           );
-      
+
                           // Add subtle shadow when contrast is low to improve legibility
-                          final List<Shadow>? shadows =
-                              bestContrast < 4.5
-                                  ? [
-                                      const Shadow(
-                                          color: Colors.black26,
-                                          blurRadius: 2,
-                                          offset: Offset(0, 1)),
-                                    ]
-                                  : null;
-      
+                          final List<Shadow>? shadows = bestContrast < 4.5
+                              ? [
+                                  const Shadow(
+                                      color: Colors.black26,
+                                      blurRadius: 2,
+                                      offset: Offset(0, 1)),
+                                ]
+                              : null;
+
                           return FortuneItem(
                             child: Center(
                               child: Text(
@@ -286,8 +291,8 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
                         // Customize indicator (the pointer)
                         indicators: const <FortuneIndicator>[
                           FortuneIndicator(
-                            alignment:
-                                Alignment.topCenter, // Alignment of the indicator
+                            alignment: Alignment
+                                .topCenter, // Alignment of the indicator
                             child: TriangleIndicator(
                               color: Colors.redAccent, // Color of the indicator
                               width: 25, // Width of the indicator
@@ -307,14 +312,14 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
                       ),
               ),
               const SizedBox(height: 16),
-      
+
               // Display current names in the wheel
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
                   'Names on Wheel (${names.length}):',
-                  style:
-                      const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(height: 8),
@@ -334,7 +339,8 @@ class _WheelOfNamesScreenState extends State<WheelOfNamesScreen> {
                             child: Padding(
                               padding: const EdgeInsets.all(12.0),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
                                     child: Text(

@@ -5,17 +5,7 @@ class RouletteV2 extends StatelessWidget {
   const RouletteV2({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Roulette Board Analyzer',
-      theme: ThemeData(
-        primarySwatch: Colors.green,
-        scaffoldBackgroundColor: kBackgroundDark,
-        useMaterial3: true,
-      ),
-      home: const RouletteBoard(),
-    );
-  }
+  Widget build(BuildContext context) => const RouletteBoard();
 }
 
 class RouletteBoard extends StatefulWidget {
@@ -104,82 +94,47 @@ class _RouletteBoardState extends State<RouletteBoard> {
           children: [
             SafeArea(
               child: Scaffold(
-              appBar: AppBar(
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  color: Colors.grey.shade300,
-                  onPressed: _handleBack,
-                ),
-                title: Text(
-                  'Roulette Board Analyzer',
-                  style: TextStyle(
+                appBar: AppBar(
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back),
                     color: Colors.grey.shade300,
-                    fontWeight: FontWeight.bold,
+                    onPressed: _handleBack,
+                  ),
+                  title: Text(
+                    'Roulette Board Analyzer',
+                    style: TextStyle(
+                      color: Colors.grey.shade300,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  backgroundColor: kCardDark,
+                  elevation: 0,
+                ),
+                body: SingleChildScrollView(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Statistics Panel
+                        _buildStatisticsPanel(),
+                        const SizedBox(height: 24),
+
+                        // Roulette Board
+                        _buildRouletteBoard(),
+                        const SizedBox(height: 24),
+
+                        _clearButton(),
+                        const SizedBox(height: 24),
+
+                        // Win/Loss Section
+                        _buildWinLossSection(),
+                      ],
+                    ),
                   ),
                 ),
-                backgroundColor: kCardDark,
-                elevation: 0,
-              ),
-              body: SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Statistics Panel
-                      _buildStatisticsPanel(),
-                      const SizedBox(height: 24),
-
-                      // Roulette Board
-                      _buildRouletteBoard(),
-                      const SizedBox(height: 24),
-
-                      _clearButton(),
-                      const SizedBox(height: 24),
-
-                      // Win/Loss Section
-                      _buildWinLossSection(),
-                    ],
-                  ),
-                ),
-              ),
               ),
             ),
-
-            // Portrait mode overlay — prompt user to rotate
-            if (orientation == Orientation.portrait)
-              Container(
-                color: Colors.black.withOpacity(0.9),
-                child: const Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.screen_rotation,
-                        color: Colors.white,
-                        size: 64,
-                      ),
-                      SizedBox(height: 24),
-                      Text(
-                        'Please rotate your device',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 16),
-                      Text(
-                        'This screen is best viewed in landscape mode',
-                        style: TextStyle(
-                          color: Colors.grey,
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
           ],
         );
       },
@@ -468,10 +423,10 @@ class _RouletteBoardState extends State<RouletteBoard> {
         height: 16,
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.yellow.withOpacity(0.5)
+              ? Colors.yellow.withValues(alpha: 0.5)
               : (hasAny
-                  ? Colors.orange.withOpacity(0.25)
-                  : Colors.white.withOpacity(0.05)),
+                  ? Colors.orange.withValues(alpha: 0.25)
+                  : Colors.white.withValues(alpha: 0.05)),
           borderRadius: BorderRadius.circular(2),
           border: Border.all(
             color: isSelected
@@ -508,10 +463,10 @@ class _RouletteBoardState extends State<RouletteBoard> {
         height: 16,
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.yellow.withOpacity(0.5)
+              ? Colors.yellow.withValues(alpha: 0.5)
               : (hasAny
-                  ? Colors.orange.withOpacity(0.25)
-                  : Colors.white.withOpacity(0.05)),
+                  ? Colors.orange.withValues(alpha: 0.25)
+                  : Colors.white.withValues(alpha: 0.05)),
           borderRadius: BorderRadius.circular(2),
           border: Border.all(
             color: isSelected
@@ -548,12 +503,14 @@ class _RouletteBoardState extends State<RouletteBoard> {
         height: 32,
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.yellow.withOpacity(0.3)
-              : (hasAny ? Colors.orange.withOpacity(0.2) : Colors.transparent),
+              ? Colors.yellow.withValues(alpha: 0.3)
+              : (hasAny
+                  ? Colors.orange.withValues(alpha: 0.2)
+                  : Colors.transparent),
           border: Border.all(
             color: isSelected
                 ? Colors.yellow
-                : (hasAny ? Colors.orange.withOpacity(0.5) : Colors.grey),
+                : (hasAny ? Colors.orange.withValues(alpha: 0.5) : Colors.grey),
             width: isSelected ? 2 : 1,
           ),
           borderRadius: BorderRadius.circular(4),
@@ -588,10 +545,10 @@ class _RouletteBoardState extends State<RouletteBoard> {
         height: 16,
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.yellow.withOpacity(0.6)
+              ? Colors.yellow.withValues(alpha: 0.6)
               : (hasAny
-                  ? Colors.orange.withOpacity(0.3)
-                  : Colors.white.withOpacity(0.1)),
+                  ? Colors.orange.withValues(alpha: 0.3)
+                  : Colors.white.withValues(alpha: 0.1)),
           shape: BoxShape.circle,
           border: Border.all(
             color: isSelected
@@ -632,12 +589,14 @@ class _RouletteBoardState extends State<RouletteBoard> {
         height: 32,
         decoration: BoxDecoration(
           color: isSelected
-              ? Colors.yellow.withOpacity(0.4)
-              : (hasAny ? Colors.orange.withOpacity(0.2) : Colors.transparent),
+              ? Colors.yellow.withValues(alpha: 0.4)
+              : (hasAny
+                  ? Colors.orange.withValues(alpha: 0.2)
+                  : Colors.transparent),
           border: Border.all(
             color: isSelected
                 ? Colors.yellow
-                : (hasAny ? Colors.orange.withOpacity(0.5) : Colors.grey),
+                : (hasAny ? Colors.orange.withValues(alpha: 0.5) : Colors.grey),
             width: isSelected ? 2 : 1,
           ),
           borderRadius: BorderRadius.circular(4),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../common_util/input_validation.dart';
+
 class MartingaleListPage extends StatefulWidget {
   const MartingaleListPage({super.key});
 
@@ -26,27 +28,18 @@ class _MartingaleListPageState extends State<MartingaleListPage> {
   void dispose() {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
+    baseBetController.dispose();
     super.dispose();
   }
 
   void compute() {
-    if (baseBetController.text.isNotEmpty) {
-      final String inputBet = baseBetController.text.trim();
-      final int parsedBet = int.tryParse(inputBet)!;
-
-      setState(() {
-        baseBet = parsedBet;
-        _martingaleSequence.clear();
-        _generateMoreMartingale();
-        FocusScope.of(context).unfocus();
-        baseBetController.clear();
-      });
-    } else {
+    final parsedBet = positiveInteger(baseBetController.text);
+    if (parsedBet == null) {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Enter a number'),
-          content: const Text('You have not entered a base bet to compute Martingale.'),
+          title: const Text('Enter a valid number'),
+          content: const Text('Enter a whole number greater than zero.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
@@ -55,7 +48,16 @@ class _MartingaleListPageState extends State<MartingaleListPage> {
           ],
         ),
       );
+      return;
     }
+
+    setState(() {
+      baseBet = parsedBet;
+      _martingaleSequence.clear();
+      _generateMoreMartingale();
+      FocusScope.of(context).unfocus();
+      baseBetController.clear();
+    });
   }
 
   void _onScroll() {
@@ -74,29 +76,26 @@ class _MartingaleListPageState extends State<MartingaleListPage> {
       _isLoadingMore = true;
     });
 
-    Future.delayed(const Duration(milliseconds: 500), () {
-      int countToAdd = 10;
-      for (int i = 0; i < countToAdd; i++) {
-        if (_martingaleSequence.length >= 10) break;
-        if (_martingaleSequence.isEmpty) {
-          _martingaleSequence.add(baseBet);
-        } else {
-          _martingaleSequence.add(_martingaleSequence.last * 2);
-        }
+    for (int i = 0; i < 10; i++) {
+      if (_martingaleSequence.length >= 10) break;
+      if (_martingaleSequence.isEmpty) {
+        _martingaleSequence.add(baseBet);
+      } else {
+        _martingaleSequence.add(_martingaleSequence.last * 2);
       }
-      setState(() {
-        _isLoadingMore = false;
-      });
+    }
+    setState(() {
+      _isLoadingMore = false;
     });
   }
-
 
   void _showInfoDialog() {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text('Martingale System Info'),
           content: const SingleChildScrollView(
             child: ListBody(
@@ -112,7 +111,8 @@ class _MartingaleListPageState extends State<MartingaleListPage> {
                 SizedBox(height: 10),
                 Text('Example: Base \$10 → \$10, \$20, \$40, \$80, \$160...'),
                 SizedBox(height: 10),
-                Text('Disclaimer: Betting systems do not guarantee profits and involve risk.'),
+                Text(
+                    'Disclaimer: Betting systems do not guarantee profits and involve risk.'),
               ],
             ),
           ),
@@ -186,8 +186,8 @@ class _MartingaleListPageState extends State<MartingaleListPage> {
             Expanded(
               child: ListView.builder(
                 controller: _scrollController,
-                itemCount: _martingaleSequence.length +
-                    (_isLoadingMore ? 1 : 0),
+                itemCount:
+                    _martingaleSequence.length + (_isLoadingMore ? 1 : 0),
                 itemBuilder: (context, index) {
                   if (index == _martingaleSequence.length) {
                     return Padding(
@@ -197,14 +197,15 @@ class _MartingaleListPageState extends State<MartingaleListPage> {
                       ),
                     );
                   }
-                  
+
                   final betAmount = _martingaleSequence[index];
                   final cumulativeCapital = _martingaleSequence
                       .sublist(0, index + 1)
                       .fold<int>(0, (prev, e) => prev + e);
-      
+
                   return Card(
-                    margin: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 16.0, vertical: 8.0),
                     elevation: 4.0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.0),

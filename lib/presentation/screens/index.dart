@@ -16,6 +16,7 @@ export 'date_calculator/date_calculator.dart';
 export 'poker/poker_hand_rule.dart';
 export 'black_jack/black_jack.dart';
 export 'method_channel_demo/method_channel_demo_screen.dart';
+export 'dragon_tiger/dragon_tiger.dart' hide BetChoice;
 
 // General
 export 'selection_v2.dart';

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:io' show Platform;
-import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:rngjff/presentation/screens/dragon_tiger/dragon_tiger.dart';
+import 'package:flutter/foundation.dart' show kIsWeb, kReleaseMode;
 
 import 'index.dart';
 
@@ -16,12 +15,17 @@ class SelectionPageV2 extends StatelessWidget {
       _SelectionItem(
         label: "Wheel of Names",
         fontSize: 32,
-        builder: (context) => const WheelOfNamesScreen(),
+        builder: (_) => const WheelOfNamesScreen(),
       ),
-       _SelectionItem(
+      _SelectionItem(
         label: "Martingale Scroller",
         fontSize: 32,
         builder: (context) => const MartingaleListPage(),
+      ),
+      _SelectionItem(
+        label: "Date Calculator Countdown",
+        fontSize: 32,
+        builder: (context) => const DateCalculatorScreen(),
       ),
       _SelectionItem(
         label: "Baccarat",
@@ -38,20 +42,16 @@ class SelectionPageV2 extends StatelessWidget {
         fontSize: 32,
         builder: (context) => const BlackJack(),
       ),
-      _SelectionItem(
-        label: "Method Channel Demo",
-        fontSize: 32,
-        builder: (context) => const MethodChannelDemoScreen(),
-      ),
+      if (!kReleaseMode)
+        _SelectionItem(
+          label: "Method Channel Demo",
+          fontSize: 32,
+          builder: (context) => const MethodChannelDemoScreen(),
+        ),
       _SelectionItem(
         label: "Dragon Tiger",
         fontSize: 32,
         builder: (context) => const DragonTigerScreen(),
-      ),
-      _SelectionItem(
-        label: "Date Calculator Countdown",
-        fontSize: 32,
-        builder: (context) => const DateCalculatorScreen(),
       ),
       _SelectionItem(
         label: "Dice",
@@ -66,7 +66,7 @@ class SelectionPageV2 extends StatelessWidget {
         fontSize: 32,
         builder: (context) => const ColorGameScreen(),
       ),
-       _SelectionItem(
+      _SelectionItem(
         label: "Roulette Board Guide",
         fontSize: 32,
         builder: (context) => const RouletteBoardPage(),

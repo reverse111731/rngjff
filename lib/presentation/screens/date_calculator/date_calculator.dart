@@ -37,10 +37,19 @@ class _DateCalculatorScreenState extends State<DateCalculatorScreen> {
 
     if (totalDays == 0) return 'The selected date is today!';
 
-    final years = totalDays ~/ 365;
-    final remainingAfterYears = totalDays % 365;
-    final months = remainingAfterYears ~/ 30;
-    final days = remainingAfterYears % 30;
+    var years = toDate.year - fromDate.year;
+    var months = toDate.month - fromDate.month;
+    var days = toDate.day - fromDate.day;
+
+    if (days < 0) {
+      months--;
+      final previousMonth = DateTime(toDate.year, toDate.month, 0);
+      days += previousMonth.day;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
     final weeks = totalDays ~/ 7;
 
     final parts = <String>[];

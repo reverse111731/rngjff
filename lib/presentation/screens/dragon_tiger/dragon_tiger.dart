@@ -198,7 +198,9 @@ class _DragonTigerScreenState extends State<DragonTigerScreen>
 
     if (dragonValue > tigerValue) {
       winner = 'Dragon wins!';
-      if (_betChoice == BetChoice.dragon) payout = _currentBet * 2; // 1:1 payout
+      if (_betChoice == BetChoice.dragon) {
+        payout = _currentBet * 2; // 1:1 payout
+      }
     } else if (tigerValue > dragonValue) {
       winner = 'Tiger wins!';
       if (_betChoice == BetChoice.tiger) payout = _currentBet * 2; // 1:1 payout
@@ -214,8 +216,7 @@ class _DragonTigerScreenState extends State<DragonTigerScreen>
 
     setState(() {
       _balance += payout;
-      _resultMessage =
-          '$winner \n (Dragon ${dragonValue} — Tiger ${tigerValue})';
+      _resultMessage = '$winner \n (Dragon $dragonValue — Tiger $tigerValue)';
       _roundInProgress = false;
     });
   }
@@ -277,7 +278,8 @@ class _DragonTigerScreenState extends State<DragonTigerScreen>
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: const Color(0xFF0B6623), // Same as Baccarat for consistency
+        backgroundColor:
+            const Color(0xFF0B6623), // Same as Baccarat for consistency
         appBar: AppBar(
           title: const Text(
             'Dragon Tiger',

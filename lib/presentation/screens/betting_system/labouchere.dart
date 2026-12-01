@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../common_util/input_validation.dart';
+
 class LabouchereHomePage extends StatefulWidget {
   const LabouchereHomePage({super.key});
 
@@ -32,20 +34,22 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
     _initializeSequence();
   }
 
+  @override
+  void dispose() {
+    _targetController.dispose();
+    _sequenceController.dispose();
+    super.dispose();
+  }
+
   // Initializes the Labouchere sequence based on the target amount
   void _initializeSequence() {
-    // A simple way to create a sequence for a target amount, e.g.,
-    // if target is 100, sequence could be [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
-    // or [5, 10, 15, 20, 25, 25] if breaking it down differently.
-    // For simplicity, let's divide the target into 10 equal parts.
-    // This is a common strategy but can be customized.
-    if (_targetAmount > 0) {
-      final int baseUnit = (_targetAmount / _sequenceInput).round();
-      _sequence = List<int>.generate(_sequenceInput, (_) => baseUnit);
-      if (_sequence.isEmpty) {
-        // Edge case for very small target amounts
-        _sequence = [_targetAmount];
-      }
+    if (_targetAmount > 0 && _sequenceInput > 0) {
+      final int baseUnit = _targetAmount ~/ _sequenceInput;
+      final int remainder = _targetAmount % _sequenceInput;
+      _sequence = List<int>.generate(
+        _sequenceInput,
+        (index) => baseUnit + (index < remainder ? 1 : 0),
+      );
       // Ensure the sum of the sequence equals the target, adjust last element if needed
       int currentSum = _sequence.reduce((a, b) => a + b);
       if (currentSum != _targetAmount) {
@@ -115,9 +119,30 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
 
   // Resets the system
   void _resetSystem() {
+    final target = positiveInteger(_targetController.text);
+    final sequenceCount = positiveInteger(_sequenceController.text);
+    if (target == null || sequenceCount == null) {
+      showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('Enter valid values'),
+          content: const Text(
+            'Target amount and sequence count must be whole numbers greater than zero.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('OK'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+
     setState(() {
-      _targetAmount = int.tryParse(_targetController.text) ?? 100;
-      _sequenceInput = int.tryParse(_sequenceController.text) ?? 10;
+      _targetAmount = target;
+      _sequenceInput = sequenceCount;
       _totalWinnings = 0;
       _currentBet = 0;
       _initializeSequence();
@@ -216,7 +241,7 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
                       )
                     ],
                   ),
-      
+
                   // Current State Display
                   Card(
                     margin: const EdgeInsets.only(bottom: 16),
@@ -265,7 +290,7 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
                       ),
                     ),
                   ),
-      
+
                   // Action Buttons
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -321,7 +346,7 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
                     ],
                   ),
                   const SizedBox(height: 16),
-      
+
                   // History Log
                   SizedBox(
                     height: MediaQuery.of(context).size.height * 0.54,
@@ -347,8 +372,8 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
                                 itemCount: _history.length,
                                 itemBuilder: (context, index) {
                                   return Padding(
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 4.0),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 4.0),
                                     child: Text(
                                         _history[_history.length - 1 - index]),
                                   );
@@ -402,8 +427,11 @@ class _LabouchereHomePageState extends State<LabouchereHomePage> {
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               ),
               onChanged: (value) {
-                // Update target amount as user types
-                _targetAmount = int.tryParse(value) ?? 0;
+                if (controller == _targetController) {
+                  _targetAmount = positiveInteger(value) ?? 0;
+                } else if (controller == _sequenceController) {
+                  _sequenceInput = positiveInteger(value) ?? 0;
+                }
               },
             ),
           ],

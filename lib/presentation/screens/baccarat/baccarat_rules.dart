@@ -105,8 +105,10 @@ class _ComplexBankerTable extends StatelessWidget {
             DataColumn(label: Text('Draws if Player 3rd card is:')),
           ],
           rows: const [
-            DataRow(cells: [DataCell(Text('0, 1, 2')), DataCell(Text('Always'))]),
-            DataRow(cells: [DataCell(Text('3')), DataCell(Text('Anything but 8'))]),
+            DataRow(
+                cells: [DataCell(Text('0, 1, 2')), DataCell(Text('Always'))]),
+            DataRow(
+                cells: [DataCell(Text('3')), DataCell(Text('Anything but 8'))]),
             DataRow(cells: [DataCell(Text('4')), DataCell(Text('2 – 7'))]),
             DataRow(cells: [DataCell(Text('5')), DataCell(Text('4 – 7'))]),
             DataRow(cells: [DataCell(Text('6')), DataCell(Text('6 – 7'))]),
@@ -124,22 +126,25 @@ class _NotesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
+      color: Theme.of(context)
+          .colorScheme
+          .surfaceContainerHighest
+          .withValues(alpha: 0.3),
       child: const Padding(
         padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-                Text(
-                  'Notes',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-                 SizedBox(height: 8),
-                 Text(
-                  'These are the standard baccarat third-card rules applied in this app. ' 
-                  'Naturals (8 or 9) end the round immediately.',
-                  style: TextStyle(fontSize: 14),
-                ),
+            Text(
+              'Notes',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'These are the standard baccarat third-card rules applied in this app. '
+              'Naturals (8 or 9) end the round immediately.',
+              style: TextStyle(fontSize: 14),
+            ),
           ],
         ),
       ),

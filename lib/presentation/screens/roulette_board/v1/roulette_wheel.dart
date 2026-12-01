@@ -237,7 +237,7 @@ class _RouletteWheelState extends State<RouletteWheel>
             height: 48,
             child: ElevatedButton.icon(
               onPressed: _isSpinning ? null : _spin,
-              icon: const Icon(Icons.casino),
+              icon: const Icon(Icons.rotate_right, size: 24),
               label: Text(_isSpinning ? 'SPINNING' : 'SPIN'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.green.shade900,

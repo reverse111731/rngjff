@@ -183,8 +183,8 @@ class _RouletteBoardPageState extends State<RouletteBoardPage> {
           backgroundColor: Colors.green.shade900,
           actions: [
             IconButton(
-              icon:
-                  Icon(showWheel ? Icons.grid_on : Icons.change_circle_outlined),
+              icon: Icon(
+                  showWheel ? Icons.grid_on : Icons.change_circle_outlined),
               tooltip: showWheel ? 'Show Board' : 'Show Wheel',
               onPressed: toggleShowWheel,
               color: Colors.white,
@@ -196,7 +196,8 @@ class _RouletteBoardPageState extends State<RouletteBoardPage> {
         body: showWheel
             ? RouletteWheel()
             : SingleChildScrollView(
-                scrollDirection: Axis.horizontal, // Enables horizontal scrolling
+                scrollDirection:
+                    Axis.horizontal, // Enables horizontal scrolling
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   // This main Row holds all the vertical sections of the board
@@ -215,7 +216,7 @@ class _RouletteBoardPageState extends State<RouletteBoardPage> {
                         ]
                       ],
                     ),
-      
+
                     // --- Main 1-36 Numbers Grid (3 rows, 12 columns) and "2 to 1" cells ---
                     Column(
                       children: [
@@ -228,24 +229,24 @@ class _RouletteBoardPageState extends State<RouletteBoardPage> {
                                 width: cellSize),
                           ),
                         ),
-      
+
                         // Middle row of numbers (2, 5, 8, ..., 35)
                         Row(
                           children: List.generate(
                               12,
-                              (i) => _buildNumberCell(
-                                  '${(3 * i) + 2}', _getNumberColor((3 * i) + 2),
+                              (i) => _buildNumberCell('${(3 * i) + 2}',
+                                  _getNumberColor((3 * i) + 2),
                                   width: cellSize, height: cellSize)),
                         ),
                         // Bottom row of numbers
                         Row(
                           children: List.generate(
                               12,
-                              (i) => _buildNumberCell(
-                                  '${(3 * i) + 1}', _getNumberColor((3 * i) + 1),
+                              (i) => _buildNumberCell('${(3 * i) + 1}',
+                                  _getNumberColor((3 * i) + 1),
                                   width: cellSize, height: cellSize)),
                         ),
-      
+
                         //! Dozen bets
                         Row(
                           children: List.generate(
@@ -256,19 +257,22 @@ class _RouletteBoardPageState extends State<RouletteBoardPage> {
                             ),
                           ),
                         ),
-      
+
                         //! Outside bets
                         Row(
                           children: [
-                            _buildOutsideBetCell('1-18', Colors.blueGrey.shade800,
+                            _buildOutsideBetCell(
+                                '1-18', Colors.blueGrey.shade800,
                                 width: 120, height: cellSize),
-                            _buildOutsideBetCell('EVEN', Colors.blueGrey.shade800,
+                            _buildOutsideBetCell(
+                                'EVEN', Colors.blueGrey.shade800,
                                 width: 120, height: cellSize),
                             _buildOutsideBetCell('RED', Colors.red,
                                 width: 120, height: cellSize),
                             _buildOutsideBetCell('BLACK', Colors.black,
                                 width: 120, height: cellSize),
-                            _buildOutsideBetCell('ODD', Colors.blueGrey.shade800,
+                            _buildOutsideBetCell(
+                                'ODD', Colors.blueGrey.shade800,
                                 width: 120, height: cellSize),
                             _buildOutsideBetCell(
                                 '19-36', Colors.blueGrey.shade800,

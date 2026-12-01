@@ -61,6 +61,7 @@ class Shoe {
   final Random _rng = Random();
   final List<PlayingCard> _cards = [];
   final int deckCount;
+  static const int _cutoffCards = 52;
 
   Shoe({this.deckCount = 8}) {
     _rebuild();
@@ -79,10 +80,7 @@ class Shoe {
   }
 
   PlayingCard draw() {
-    // If the shoe is getting low, rebuild it. 
-    // For standard casino feel, we might rebuild when 10-20% is left, 
-    // but keeping the original logic of < 6 cards for now.
-    if (_cards.length < 6) _rebuild();
+    if (_cards.length <= _cutoffCards) _rebuild();
     return _cards.removeLast();
   }
 

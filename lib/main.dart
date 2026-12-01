@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'presentation/index.dart';
+import 'presentation/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,11 +29,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
       title: 'Random app Just for Fun',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: buildAppTheme(),
       onGenerateRoute: appRouter.generateRoute,
     );
   }

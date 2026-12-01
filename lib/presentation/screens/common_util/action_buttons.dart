@@ -38,7 +38,8 @@ class GameActionButtons extends StatelessWidget {
           backgroundColor: Colors.amberAccent,
           foregroundColor: Colors.black,
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         ),
       );
     } else {
@@ -51,7 +52,8 @@ class GameActionButtons extends StatelessWidget {
               backgroundColor: Colors.red.shade800,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
             ),
             child: const Text('Clear', style: TextStyle(fontSize: 16)),
           ),
@@ -62,7 +64,8 @@ class GameActionButtons extends StatelessWidget {
               backgroundColor: Colors.blueGrey.shade700,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
             ),
             child: const Text('All In', style: TextStyle(fontSize: 16)),
           ),
@@ -73,9 +76,11 @@ class GameActionButtons extends StatelessWidget {
               backgroundColor: Colors.amberAccent,
               foregroundColor: Colors.black,
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
             ),
-            child: const Text('Deal', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+            child: const Text('Deal',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
           ),
         ],
       );
@@ -94,23 +99,31 @@ class GameActionButtons extends StatelessWidget {
               context: context,
               builder: (dCtx) => AlertDialog(
                 title: const Text('Reset Game'),
-                content: const Text('Reset the game to starting capital and clear current hands?'),
+                content: const Text(
+                    'Reset the game to starting capital and clear current hands?'),
                 actions: [
-                  TextButton(onPressed: () => Navigator.of(dCtx).pop(false), child: const Text('Cancel')),
-                  ElevatedButton(onPressed: () => Navigator.of(dCtx).pop(true), child: const Text('Reset')),
+                  TextButton(
+                      onPressed: () => Navigator.of(dCtx).pop(false),
+                      child: const Text('Cancel')),
+                  ElevatedButton(
+                      onPressed: () => Navigator.of(dCtx).pop(true),
+                      child: const Text('Reset')),
                 ],
               ),
             );
             if (confirmed == true) {
               onReset!();
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Game reset to starting capital')));
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                  content: Text('Game reset to starting capital')));
             }
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.grey.shade800,
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
           child: const Text('Reset Game', style: TextStyle(fontSize: 16)),
         ),
