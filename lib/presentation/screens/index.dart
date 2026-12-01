@@ -13,6 +13,9 @@ export 'roulette_board/v1/roulette_wheel.dart';
 export 'roulette_board/v2/roulette_v2.dart';
 export 'baccarat/baccarat.dart';
 export 'date_calculator/date_calculator.dart';
+export 'poker/poker_hand_rule.dart';
+export 'black_jack/black_jack.dart';
+export 'method_channel_demo/method_channel_demo_screen.dart';
 
 // General
 export 'selection_v2.dart';

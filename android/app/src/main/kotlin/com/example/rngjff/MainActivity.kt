@@ -15,5 +15,20 @@ class MainActivity: FlutterActivity() {
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
             )
         }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "com.bco.random_name/device_info"
+        ).setMethodCallHandler { call, result ->
+            if (call.method == "getDeviceInfo") {
+                result.success(
+                    mapOf(
+                        "platform" to "Android",
+                        "version" to (Build.VERSION.RELEASE ?: "unknown")
+                    )
+                )
+            } else {
+                result.notImplemented()
+            }
+        }
     }
 }

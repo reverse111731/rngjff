@@ -29,6 +29,21 @@ class SelectionPageV2 extends StatelessWidget {
         builder: (context) => const BaccaratScreen(),
       ),
       _SelectionItem(
+        label: "Poker Hand Rankings",
+        fontSize: 32,
+        builder: (context) => const PokerHandRule(),
+      ),
+      _SelectionItem(
+        label: "Blackjack",
+        fontSize: 32,
+        builder: (context) => const BlackJack(),
+      ),
+      _SelectionItem(
+        label: "Method Channel Demo",
+        fontSize: 32,
+        builder: (context) => const MethodChannelDemoScreen(),
+      ),
+      _SelectionItem(
         label: "Dragon Tiger",
         fontSize: 32,
         builder: (context) => const DragonTigerScreen(),
@@ -76,7 +91,6 @@ class SelectionPageV2 extends StatelessWidget {
         fontSize: 32,
         builder: (context) => const FibonacciListPage(),
       ),
-     
       _SelectionItem(
         label: "Labouchere System",
         fontSize: 32,
